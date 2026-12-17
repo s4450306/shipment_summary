@@ -32,7 +32,7 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force -Path release | Out-Null
           Copy-Item dist/shipment_summary.exe release/
-          Copy-Item config.ini release/
+          Copy-Item shipment_summary.ini release/
           Compress-Archive -Path release/* -DestinationPath shipment_summary.zip
 
       - name: Upload artifact
