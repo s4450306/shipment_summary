@@ -70,7 +70,8 @@ def main(ini_path):
         if any(k in c for k in EXCLUDE_KEYWORDS):
             continue
         m = row[12].value                      # M 欄
-        if str(m).strip() != "#N/A":
+        m_txt = "" if m is None else str(m).strip()
+        if m_txt not in ("", "#N/A"):          # 只保留空白或 #N/A
             continue
 
         plant = str(row[1].value).strip()      # B 廠區
