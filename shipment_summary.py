@@ -104,4 +104,7 @@ def main(ini_path):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "config.ini")
+    # exe 或 .py 所在資料夾
+    base_dir = Path(sys.executable).parent if getattr(sys, "frozen", False) else Path(__file__).parent
+    default_ini = base_dir / "shipment_summary.ini"
+    main(sys.argv[1] if len(sys.argv) > 1 else default_ini)
